@@ -1,0 +1,82 @@
+# Run with: rhun PROJECT --headless 1000x600 --extensions DIR --script tests/basic.txt
+# where DIR/mroeling/rhun-tailwindcss-lsp holds extension.ini and bin/ with the extension and the
+# Tailwind CSS language server, and PROJECT is a copy of tests/proj (tests/run.sh sets that up;
+# node must be on PATH). Every print-* line's output is compared by tests/run.sh with
+# tests/basic.expected.
+wait 100
+open proj/index.html
+wait-ext rhun-tailwindcss-lsp running
+wait 6000
+# the server is up; the two conflicting text colors are problems, with ids for their quick fixes
+print-status
+print-marks
+print-problems
+# a swatch on every color class
+print-present colors
+# the hover card: the class's CSS (hover-at counts text cells: the swatch before bg-blue-500
+# takes two, so column 26 is the class's column 24)
+hover-at 3 26
+wait 1500
+print-hover-card
+# completion in an empty class attribute: a fuzzy query, resolved with the class's CSS
+key ctrl+Home
+key Down
+key Down
+key Down
+key End
+key Left
+key Left
+key Left
+key Left
+key Left
+key Left
+type bg-blue-50
+wait 300
+key ctrl+space
+wait 2000
+print-complete
+key Return
+wait 600
+print-doc
+# a theme color from app.css (@theme) completes too
+key space
+type bg-bran
+key ctrl+space
+wait 2000
+print-complete
+key Escape
+# Auto Fix on the first conflict lists the quick fixes; the first deletes the other class
+key ctrl+Home
+key Down
+key Down
+key Home
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+key ctrl+Right
+wait 500
+cmd quick_fix_auto
+wait 1500
+print-palette
+key Return
+wait 2500
+print-doc
+print-marks
+# the CSS file: hover in @apply, and its theme color's swatch
+open proj/app.css
+wait 2500
+hover-at 8 11
+wait 1500
+print-hover-card
+print-present colors
+# Restart Tailwind CSS Language Server: a new server, the marks again
+open proj/index.html
+cmd rhun-tailwindcss-lsp.restart
+wait 6000
+print-status
+print-extensions

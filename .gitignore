@@ -1,0 +1,4 @@
+target/
+dist/
+# the build and the bundled language server (tools/fetch-tailwindcss.sh) for Link a Folder
+bin/

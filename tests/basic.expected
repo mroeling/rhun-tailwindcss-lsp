@@ -1,0 +1,39 @@
+ext=rhun-tailwindcss-lsp state=running
+side=right prio=0 owner=mroeling/rhun-tailwindcss-lsp item=_v1 text=Tailwind CSS tooltip= command= shown=1 at=X,Y,W,H
+3 34 3 46 warning problems:mroeling/rhun-tailwindcss-lsp 'text-red-500' applies the same CSS properties as 'text-blue-500'.
+3 47 3 60 warning problems:mroeling/rhun-tailwindcss-lsp 'text-blue-500' applies the same CSS properties as 'text-red-500'.
+errors=0 warnings=2
+problem path=WORK/proj/index.html line=3 col=34 end=3:46 severity=warning code=tailwindcss(cssConflict) source=mroeling/rhun-tailwindcss-lsp message='text-red-500' applies the same CSS properties as 'text-blue-500'.
+problem path=WORK/proj/index.html line=3 col=47 end=3:60 severity=warning code=tailwindcss(cssConflict) source=mroeling/rhun-tailwindcss-lsp message='text-blue-500' applies the same CSS properties as 'text-red-500'.
+color 3:22-3:33 2b7fffff
+color 3:34-3:46 fb2c36ff
+color 3:47-3:60 2b7fffff
+card=shown kind=pointer line=3 col=24 focused=0 waiting=0 range=11
+section ext mroeling/rhun-tailwindcss-lsp: ```css\n.bg-blue-500 {\n  background-color: var(--color-blue-500) /* oklch(62.3% 0.214 259.815) */;\n}\n```
+complete open=2 items=3 shown=3 sel=0 labels=bg-blue-50|bg-blue-500|bg-blue-950
+selected label=bg-blue-50 detail=background-color: oklch(97% 0.014 254.604); doc=#eff6ff resolved=1 replace=0 commit= suffix= deprecated=0 waiting=0
+signature open=0 from=0 to=0 text=
+<!doctype html>
+<link rel="stylesheet" href="app.css">
+<div class="flex p-4 bg-blue-500 text-red-500 text-blue-500"></div>
+<p class="bg-blue-50"></p>
+
+<eod>
+complete open=2 items=2 shown=2 sel=0 labels=bg-brand|bg-blend-saturation
+selected label=bg-brand detail=background-color: #ff6600; doc=#ff6600 resolved=1 replace=0 commit= suffix= deprecated=0 waiting=0
+signature open=0 from=0 to=0 text=
+choose=Code action
+field=
+> Delete 'text-blue-500'
+<!doctype html>
+<link rel="stylesheet" href="app.css">
+<div class="flex p-4 bg-blue-500 text-red-500"></div>
+<p class="bg-blue-50 bg-bran"></p>
+
+<eod>
+errors=0 warnings=0
+card=shown kind=pointer line=8 col=11 focused=0 waiting=0 range=4
+section ext mroeling/rhun-tailwindcss-lsp: ```css\n.px-4 {\n  padding-inline: calc(var(--spacing) * 4) /* 1rem = 16px */;\n}\n```
+color 8:15-8:23 ff6600ff
+side=right prio=0 owner=mroeling/rhun-tailwindcss-lsp item=_v1 text=Tailwind CSS tooltip= command= shown=1 at=X,Y,W,H
+mroeling/rhun-tailwindcss-lsp state=running pid=PID cmds=rhun-tailwindcss-lsp.restart confined=1 status=Tailwind CSS
