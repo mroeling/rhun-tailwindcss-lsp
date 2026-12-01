@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: "1.25"
+          # no go.mod here: the checker runs with go run …@latest, so there is no module cache
+          cache: false
       - name: Conformance checker
         run: sh tests/check.sh
       - name: rhun
